@@ -1,4 +1,81 @@
+<style>
+ body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #f5f5f5;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+            color: #333;
+        }
+         .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn-primary {
+            background-color: green;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            border: 1px solid green;
+            color: green;
+        }
+          footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+
+        </style>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+
+        <h2 class="navbar-brand mb-0">Keja Mtaani</h2>
+
+        <!-- Hamburger button -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#kejaNavbar"
+                aria-controls="kejaNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation links -->
+        <div class="collapse navbar-collapse" id="kejaNavbar">
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="<?= route('login') ?>">Login</a>
+                <a class="nav-link" href="<?= route('houses') ?>">Houses</a>
+                <a class="nav-link" href="<?= route('agents') ?>">Agents</a>
+                <a class="nav-link" href="<?= route('bot') ?>">Keja Bot</a>
+            </div>
+        </div>
+
+    </div>
+</nav>
+
 <x-guest-layout>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
@@ -41,6 +118,10 @@
 
             <x-primary-button class="ms-3">
                 {{ __('Log in') }}
+            </x-primary-button>
+        </div>
+         <x-primary-button class="ms-3">
+                {{ __('Sign up') }}
             </x-primary-button>
         </div>
     </form>

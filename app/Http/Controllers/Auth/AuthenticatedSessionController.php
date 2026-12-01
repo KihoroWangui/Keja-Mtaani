@@ -19,10 +19,26 @@ class AuthenticatedSessionController extends Controller
         return view('auth.login');
     }
 
+   public function signup(Request $request)
+{
+    $request->validate([
+        'email' => 'required|email|unique:users,email',
+        'password' => 'required|min:8'
+    ]);
+
+    $user = DB::table('users')->insert([
+        'email' => $request->email,
+        'password' => Hash::make($request->password)
+    ]);
+
+    return view('auth.login');
+}
+
+
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
+   public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
 
@@ -36,7 +52,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        Auth::guard('web')->logout();
+       Auth::guard('web')->logout();
 
         $request->session()->invalidate();
 
